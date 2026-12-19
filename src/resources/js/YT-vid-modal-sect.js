@@ -601,7 +601,7 @@ async function openVideoModal(video) {
         let cHtml = ''
         comments.forEach(c => {
           const author = escapeHtml(c.author || 'Unknown')
-          const avatar = escapeHtml(c.authorAvatar || 'https://via.placeholder.com/48')
+          const avatar = escapeHtml(c.authorAvatar || '/assets/img/NoImgIcon.webp')
           const date = c.publishedAt ? new Date(c.publishedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''
           const text = c.text || ''
           cHtml += `
@@ -615,7 +615,7 @@ async function openVideoModal(video) {
             cHtml += `<div class="comment-replies">`
             c.replies.forEach(r => {
               const rauthor = escapeHtml(r.author || 'Unknown')
-              const ravatar = escapeHtml(r.authorAvatar || 'https://via.placeholder.com/36')
+              const ravatar = escapeHtml(r.authorAvatar || '/assets/img/NoImgIcon.webp')
               const rdate = r.publishedAt ? new Date(r.publishedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''
               const rtext = r.text || ''
               cHtml += `

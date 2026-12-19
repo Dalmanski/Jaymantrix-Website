@@ -8,7 +8,7 @@ import {
   updateProfile,
 } from 'firebase/auth'
 import { app } from '../../firebaseConfig'
-import LoginBG from '../assets/img/LoginBG.png'
+import LoginBG from '../assets/img/LoginBG.webp'
 import '../resources/css/auth.css'
 
 export default function Signup() {

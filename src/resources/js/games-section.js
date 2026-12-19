@@ -118,7 +118,7 @@ function getImageUrl(game) {
   if (game.icon) {
     return game.icon
   }
-  return 'https://via.placeholder.com/100x100?text=No+Icon'
+  return '/assets/img/NoImgIcon.webp'
 }
 
 async function fetchPlayStoreInfo(playstoreLink) {
@@ -168,7 +168,7 @@ function createCardHtml(game, index, safeCategoryId, flatMode) {
     <div class="game-card" data-copy="${escapeHtml(copyValue)}" data-index="${index}" data-safe="${safeCategoryId}" ${playstoreAttr}>
       <div class="tooltip">${escapeHtml(tooltipText)}</div>
       <div class="game-image-container">
-        <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(game.name)}" onerror="this.onerror=null;this.src='public/assets/img/NoImgIcon.png';" />
+        <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(game.name)}" onerror="this.onerror=null;this.src='/assets/img/NoImgIcon.webp';" />
       </div>
       <div class="game-name">${escapeHtml(game.name)}</div>
       <div class="player-id">${escapeHtml(game.user_id ?? '')}</div>

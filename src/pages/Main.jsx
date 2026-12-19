@@ -178,7 +178,7 @@ export default function Home() {
         </div>
       </div>
 
-      <audio id="bg-music" preload="auto" src={"/assets/audio/music/アークナイツ_ エンドフィールド BGM - Website Theme  Arknights_ Endfield明日方舟終末地 OST.mp3"} />
+      <audio id="bg-music" preload="none" src={"/assets/audio/music/アークナイツ_ エンドフィールド BGM - Website Theme  Arknights_ Endfield明日方舟終末地 OST.mp3"} />
       <audio id="type-sound" preload="auto" src={typeSound} />
       <audio id="send-sound" preload="auto" src={sendSound} />
       <audio id="notif-sound" preload="auto" src={notifSound} />
@@ -254,7 +254,7 @@ export default function Home() {
               <div className="chat-header">
                 <div className="chat-header-left">
                   <button id="chat-menu-toggle" className="chat-menu-toggle" aria-label="Toggle chat list" title="Toggle chat list"><i className="fas fa-bars" /></button>
-                  <img src="https://via.placeholder.com/48x48?text=AI" alt="AI avatar" className="chat-avatar" />
+                  <img src="/assets/img/NoImgIcon.webp" alt="AI avatar" className="chat-avatar" />
                   <div className="chat-title">Jaymantrix AI <button id="ai-info" className="ai-info" aria-label="AI details" title="Show AI status"><i className="fas fa-info-circle" /></button></div>
                 </div>
                 <button id="chat-copy-json-btn" className="chat-copy-json-btn" aria-label="Copy conversation as JSON" title="Copy conversation as JSON"><i className="fas fa-copy" /></button>

@@ -1190,7 +1190,7 @@ async function fetchApiStatus() {
 function startApiPolling() {
   fetchApiStatus();
   if (apiStatusInterval) clearInterval(apiStatusInterval);
-  apiStatusInterval = setInterval(fetchApiStatus, 5000);
+  apiStatusInterval = setInterval(() => { if (!document.hidden) fetchApiStatus(); }, 5000);
 }
 
 function stopApiPolling() {

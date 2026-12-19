@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jaymantrix's Website</title>
-    <link id="dynamic-favicon" rel="icon" type="image/png" href="https://via.placeholder.com/100x100?text=Loading" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+    <link id="dynamic-favicon" rel="icon" type="image/webp" href="/assets/img/NoImgIcon.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <script>
@@ -18,24 +20,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="importmap">
-    {
-      "imports": {
-        "webgl-path-tracing": "https://webgl-path-tracing.steren.fr/webgl-path-tracing.js",
-        "sylvester": "https://webgl-path-tracing.steren.fr/sylvester.src.js",
-        "rtx-on": "https://rtx-on.steren.fr/rtx-on.js"
-      }
-    }
-    </script>
-    
-    <script type="module">
-      import * as rtx from 'rtx-on';
-      window.onload = function() {
-        try {
-          if (rtx && rtx.off) rtx.off();
-        } catch (e) {}
-      }
-    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

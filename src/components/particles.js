@@ -117,7 +117,7 @@ populate();
 let last = performance.now();
 
 function loop(t) {
-  const dt = t - last;
+  const dt = Math.min(50, t - last);
   last = t;
 
   ctx.clearRect(0, 0, innerWidth, innerHeight);

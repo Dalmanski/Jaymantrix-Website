@@ -1,11 +1,11 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState, useRef, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import '../firebaseConfig.js'
 
 import Main from './pages/Main.jsx'
-import Login from './pages/Login.jsx'
-import Signup from './pages/Signup.jsx'
+const Login = lazy(() => import('./pages/Login.jsx'))
+const Signup = lazy(() => import('./pages/Signup.jsx'))
 import LoadingPage from './pages/LoadingPage.jsx'
 
 import '../input.css'
@@ -112,7 +112,9 @@ function App() {
     addImport(import('./components/particles.js'))
 
     let completed = 0
-    const total = imports.length + 2 
+    // Only wait for our JS modules + CSS. Waiting for window 'load' meant the
+    // loading screen stayed up until every image/background/ad finished downloading.
+    const total = imports.length + 1
 
     const tick = () => {
       completed += 1
@@ -121,13 +123,6 @@ function App() {
     }
 
     imports.forEach(p => p.then(() => tick()).catch(() => tick()))
-
-    const onLoad = () => tick()
-    if (document.readyState === 'complete') {
-      onLoad()
-    } else {
-      window.addEventListener('load', onLoad, { once: true })
-    }
 
     waitForStylesheets().then(() => tick())
 
@@ -168,7 +163,6 @@ function App() {
 
     return () => {
       clearInterval(checkFinish)
-      window.removeEventListener('load', onLoad)
     }
   }, [])
 
@@ -204,9 +198,9 @@ function App() {
   return (
     <>
       {currentPath === '/login' ? (
-        <Login />
+        <Suspense fallback={null}><Login /></Suspense>
       ) : currentPath === '/signup' ? (
-        <Signup />
+        <Suspense fallback={null}><Signup /></Suspense>
       ) : (
         <>
           <Main />

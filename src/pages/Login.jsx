@@ -7,7 +7,7 @@ import {
   signInWithEmailAndPassword,
 } from 'firebase/auth'
 import { app } from '../../firebaseConfig'
-import LoginBG from '../assets/img/LoginBG.png'
+import LoginBG from '../assets/img/LoginBG.webp'
 import '../resources/css/auth.css'
 
 const loginOSTPath = '/assets/audio/music/Wuthering Waves  Login OST.mp3'
@@ -134,7 +134,7 @@ export default function Login() {
   if (loading) {
     return (
       <div className="auth-page">
-        <audio id="login-bg-music" preload="auto" src={loginOSTPath} loop></audio>
+        <audio id="login-bg-music" preload="none" src={loginOSTPath} loop></audio>
         {sharedBg}
       </div>
     )
@@ -143,7 +143,7 @@ export default function Login() {
   if (user) {
     return (
       <div className="auth-page">
-        <audio id="login-bg-music" preload="auto" src={loginOSTPath} loop></audio>
+        <audio id="login-bg-music" preload="none" src={loginOSTPath} loop></audio>
         {sharedBg}
       </div>
     )
@@ -151,7 +151,7 @@ export default function Login() {
 
   return (
     <div className="auth-page">
-      <audio id="login-bg-music" preload="auto" src={loginOSTPath} loop></audio>
+      <audio id="login-bg-music" preload="none" src={loginOSTPath} loop></audio>
       <div className="auth-layout">
         <div className="auth-left">{sharedBg}</div>
 

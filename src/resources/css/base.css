@@ -18,13 +18,30 @@ body {
 .bg-gif-alt {
   position: fixed;
   inset: 0;
-  background: url("../../assets/img/BG/bg.gif") no-repeat center center;
+  background: url("../../assets/img/BG/bg.webp") no-repeat center center;
   background-size: cover;
   animation: bgMove 14s linear infinite;
-  filter: brightness(0.45);
+  /* Darkening is done with an overlay (::after) instead of filter: brightness().
+     A CSS filter on an animated image forces the browser to re-filter every
+     frame of the fullscreen image, which caused most of the scroll/idle lag. */
   pointer-events: none;
-  transition: opacity 1.5s ease, filter 1.5s ease;
+  transition: opacity 1.5s ease;
   will-change: transform, opacity;
+  contain: strict;
+}
+
+.bg-gif::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-gif,
+  .bg-gif-alt {
+    animation: none;
+  }
 }
 
 .bg-gif {
@@ -116,7 +133,7 @@ header {
   width: 180px;
   height: 40px;
   color: transparent;
-  background: url("../../assets/img/MyLogo2.png") no-repeat center center;
+  background: url("../../assets/img/MyLogo2.webp") no-repeat center center;
   background-size: cover;
   display: block;
 }
@@ -124,7 +141,7 @@ header {
 #yt-header-mini {
   width: 180px;
   height: 40px;
-  background: url("../../assets/img/MyLogo2.png") no-repeat center center;
+  background: url("../../assets/img/MyLogo2.webp") no-repeat center center;
   background-size: cover;
   border-radius: 8px;
   border: 1px solid rgba(255,255,255,0.03);
